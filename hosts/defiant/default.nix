@@ -8,7 +8,7 @@
     ../../nixos/common/sops.nix
     ../../nixos/desktop
     ../../nixos/desktop/kde.nix
-    ../../nixos/dekstop/gaming.nix
+    ../../nixos/desktop/gaming.nix
     ../../nixos/services/ssh.nix
     ../../nixos/services/flatpak.nix
     ../../nixos/services/netbird.nix
