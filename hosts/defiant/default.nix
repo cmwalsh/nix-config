@@ -8,6 +8,7 @@
     ../../nixos/common/sops.nix
     ../../nixos/desktop
     ../../nixos/desktop/kde.nix
+    ../../nixos/dekstop/gaming.nix
     ../../nixos/services/ssh.nix
     ../../nixos/services/flatpak.nix
     ../../nixos/services/netbird.nix
@@ -59,7 +60,6 @@
   # System programs
   programs = {
     nix-ld.enable = true;
-    gamescope.enable = true;
     direnv.enable = true;
   };
 
