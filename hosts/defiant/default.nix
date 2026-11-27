@@ -12,7 +12,7 @@
     ../../nixos/services/ssh.nix
     ../../nixos/services/flatpak.nix
     ../../nixos/services/netbird.nix
-    ../../nixos/services/libvird.nix
+    ../../nixos/services/libvirtd.nix
   ];
 
   # Bootloader
