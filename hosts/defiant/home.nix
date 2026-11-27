@@ -117,6 +117,14 @@
     };
   };
 
+  # Setup connection to libvirt
+  dconf.settings = {
+    "org/virt-manager/virt-manager/connections" = {
+      autoconnect = [ "qemu:///system" ];
+      uris = [ "qemu:///system" ];
+    };
+  };
+
   # Enable fontconfig discovery so fonts installed via `home.packages` (e.g.
   # the Nerd Font below) are picked up by Ghostty and other apps.
   fonts.fontconfig.enable = true;

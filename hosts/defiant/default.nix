@@ -12,6 +12,7 @@
     ../../nixos/services/ssh.nix
     ../../nixos/services/flatpak.nix
     ../../nixos/services/netbird.nix
+    ../../nixos/services/libvird.nix
   ];
 
   # Bootloader
@@ -62,6 +63,9 @@
     nix-ld.enable = true;
     direnv.enable = true;
   };
+
+  # Virt Manager
+  programs.virt-manager.enable = true;
 
   # Flatpaks
   services.flatpak.packages = [
