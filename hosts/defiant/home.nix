@@ -45,24 +45,6 @@
     };
   };
 
-  # Mise
-  programs.mise = {
-    enable = true;
-    enableFishIntegration = true;
-    enableBashIntegration = true;
-    globalConfig = {
-      settings = {
-        # Use prebuilt Node binaries instead of compiling from source
-        node.compile = false;
-      };
-
-      tools = {
-        node = "lts";
-        go = "latest";
-      };
-    };
-  };
-
   # Fish shell
   programs.fish = {
     enable = true;
@@ -70,7 +52,10 @@
   };
 
   # Starship prompt
-  programs.starship = {
+  programs.starship = let
+    icon = code: builtins.fromJSON ''"\u${code}"'';
+  in
+  {
     enable = true;
     enableFishIntegration = true;
 
@@ -83,6 +68,11 @@
         "$directory"
         "$git_branch"
         "$git_status"
+        "$nix_shell"
+        "\${custom.svelte}"
+        "$nodejs"
+        "$python"
+        "$golang"
         "$character"
       ];
 
@@ -100,6 +90,37 @@
       hostname = {
         ssh_only = false;
         format = "[$hostname]($style)";
+      };
+
+      nix_shell = {
+        symbol = "${icon "f313"} ";   # nf-linux-nixos
+        format = "[$symbol]($style)";
+        style = "bold blue";
+      };
+
+      nodejs = {
+        symbol = "${icon "e718"} ";   # nf-dev-nodejs_small
+        format = "[$symbol($version )]($style)";
+        style = "bold green";
+      };
+
+      python = {
+        symbol = "${icon "e73c"} ";   # nf-dev-python
+        format = "[$symbol($version )]($style)";
+        style = "bold yellow";
+      };
+
+      golang = {
+        symbol = "${icon "e627"} ";   # nf-seti-go
+        format = "[$symbol($version )]($style)";
+        style = "bold cyan";
+      };
+
+      custom.svelte = {
+        detect_files = [ "svelte.config.js" "svelte.config.ts" ];
+        symbol = "${icon "e697"} ";   # nf-seti-svelte
+        format = "[$symbol]($style)";
+        style = "bold #ff3e00";
       };
     };
   };
