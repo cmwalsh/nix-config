@@ -85,6 +85,7 @@
     "io.github.zerospades.ZeroSpades" # ZeroSpades
     "com.shatteredpixel.shatteredpixeldungeon" # Shattered Pixel Dungeon
     "org.signal.Signal" # Signal desktop
+    "org.thonny.Thonny" # Python IDE
   ];
 
   # Secrets
