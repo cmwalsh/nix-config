@@ -11,7 +11,7 @@ Welcome to my Nix powered homelab configuration. The code within is in constant 
 | `defiant`   | Framework 13      | AMD Ryzen 7 7840U         | AMD Radeon 7080M      | 32  |
 | `jarvis`    | B760M DS3H        | Intel i5-13500            | AMD Radeon RX 9070 XT | 64  |
 
-# NixOS Quickstart
+## NixOS Quickstart
 
 ```
 # Clone the repo
@@ -94,4 +94,22 @@ sudo mkdir -p /var/lib/sops/age
 sudo cp keys.txt /var/lib/sops/age
 sudo chown root:root /var/lib/sops/age/keys.txt
 sudo chmod 600 /var/lib/sops/age/keys.txt
+```
+
+## Install NixOS on a VPS with nixos-anywhere
+
+1. Spin up a new VPS and copy the IP address
+2. Ensure the NixOS configuration has flakes enabled
+3. Make sure your SSH key is defined along with the root user
+4. Ensure virtio kernel modules are available if you want it to boot
+
+```
+nix run github:nix-community/nixos-anywhere -- --flake .#hetzner root@YOUR_NEW_SERVER_IP
+```
+
+## Useful commands
+
+```
+# Check blocked site
+journalctl -u unbound | grep rpz
 ```

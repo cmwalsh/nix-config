@@ -16,6 +16,9 @@ boot:
 upgrade:
     nh os switch {{flake}} -H {{host}} --update --ask
 
+check:
+    nix flake check {{flake}}
+
 update:
     nix flake update --flake {{flake}}
 
