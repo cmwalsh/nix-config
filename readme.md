@@ -11,6 +11,35 @@ Welcome to my Nix powered homelab configuration. The code within is in constant 
 | `defiant`   | Framework 13      | AMD Ryzen 7 7840U         | AMD Radeon 7080M      | 32  |
 | `jarvis`    | B760M DS3H        | Intel i5-13500            | AMD Radeon RX 9070 XT | 64  |
 
+# NixOS Quickstart
+
+```
+# Clone the repo
+git clone git@github.com:cmwalsh/nix-config.git
+cd nix-infra
+
+# Format the disk with Disko
+sudo nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest /
+ -- --mode destroy,format,mount --flake .#<host>
+
+# Generate a hardware configuration
+sudo nixos-generate-config --no-filesystems --root /mnt
+cp /mnt/etc/nixos/hardware-configuration.nix hosts/<host>/hardware.nix
+git add .
+
+# Install NixOS from the flake
+sudo nixos-install --flake .#<host>
+
+# Set the users password
+cd /mnt
+sudo nixos-enter
+passwd <user>
+exit
+
+# Copy the flake to the users home directory
+mv /home/nixos/nix-infra /mnt/home/<user>
+```
+
 ## Secrets
 
 Secrets are kept in this repo using sops-nix. Here is how to generate keys and where to put them:
