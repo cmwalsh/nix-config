@@ -66,6 +66,8 @@
       sops
       age
       ssh-to-age
+      nh
+      just
 
       # Common Linux diagnostic / utility tools.
       pciutils          # lspci — enumerate PCI(e) devices

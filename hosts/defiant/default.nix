@@ -81,10 +81,11 @@
     "fr.handbrake.ghb" # Handbrake
     "org.jeffvli.feishin" # Feishin
     "org.freeorion.FreeOrion" # FreeOrion
-    "io.github.zerospades.ZeroSpades" # ZeroSpades
     "com.shatteredpixel.shatteredpixeldungeon" # Shattered Pixel Dungeon
+    "net.pokerth.PokerTH" # Poker
     "org.signal.Signal" # Signal desktop
     "org.thonny.Thonny" # Python IDE
+    "com.todoist.Todoist" # Todoist
   ];
 
   # Secrets
