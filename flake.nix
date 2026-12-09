@@ -2,38 +2,33 @@
   description = "A nix flake that defines my homelab infrastructure";
 
   inputs = {
-    # Stable nixpkgs, used by default everywhere.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
-
-    # Unstable nixpkgs, opt-in on a per-package basis.
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
-    # Home Manager, to manage user-level configuration declaratively.
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Disko, for declarative disk partitioning and formatting.
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # nix-flatpak, to declare Flatpak apps/repos instead of installing by hand.
     nix-flatpak = {
       url = "github:gmodena/nix-flatpak";
     };
 
-    # sops-nix, for declarative secret provisioning (encrypted with age keys).
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nix-minecraft.url = "github:Infinidoge/nix-minecraft";
   };
 
   outputs =
-    { self, nixpkgs, nixpkgs-unstable, home-manager, disko, nix-flatpak, sops-nix, ... }@inputs:
+    { self, nixpkgs, nixpkgs-unstable, home-manager, disko, nix-flatpak, sops-nix, nix-minecraft, ... }@inputs:
     let
 
       system = "x86_64-linux";
@@ -84,6 +79,7 @@
             { nixpkgs.pkgs = pkgs-stable; }
             disko.nixosModules.disko
             sops-nix.nixosModules.sops
+            nix-minecraft.nixosModules.minecraft-servers
           ];
         };
       };
