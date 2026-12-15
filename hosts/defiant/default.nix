@@ -35,8 +35,12 @@
   users.users.craig = {
     isNormalUser = true;
     description = "Craig";
-    extraGroups = [ "wheel" ];
     shell = pkgs.fish;
+
+    extraGroups = [
+      "wheel"
+      "libvirtd"
+    ];
 
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEN0kjP54K7ilxoulatCxPZBjNxLil01ACy1fn3p6yZy craig@defiant"
