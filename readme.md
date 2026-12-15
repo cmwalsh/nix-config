@@ -6,6 +6,7 @@ Welcome to my Nix powered homelab configuration. The code within is in constant 
 
 | Hostname    | Make/Model        | CPU                       | GPU                   | RAM |
 | ----------- | ----------------- | ------------------------- | --------------------- | --- |
+| `citadel`   | Hetzner CPX23     | AMD Something             | None                  | 4   |
 | `rocinante` | Topton N5105      | Intel N100                | None                  | 16  |
 | `serenity`  | Minisforum N5 Pro | AMD Ryzen AI 9 HX PRO 370 | AMD Radeon 890M       | 16  |
 | `defiant`   | Framework 13      | AMD Ryzen 7 7840U         | AMD Radeon 7080M      | 32  |
@@ -59,11 +60,11 @@ age-keygen -y ~/.config/sops/age/keys.txt
 
 ```
 # Private key
-sudo mkdir -p /var/lib/sops/age
-sudo age-keygen -o /var/lib/sops/age/keys.txt
+sudo mkdir -p /var/lib/sops-nix
+sudo age-keygen -o /var/lib/sops-nix/keys.txt
 
 # Show public key
-sudo age-keygen -y /var/lib/sops/age/keys.txt
+sudo age-keygen -y /var/lib/sops-nix/keys.txt
 ```
 
 3. Create or update the encrypted secrets file.
@@ -110,6 +111,9 @@ nix run github:nix-community/nixos-anywhere -- --flake .#hetzner root@YOUR_NEW_S
 ## Useful commands
 
 ```
+# Generate a host id
+head -c 8 /etc/machine-id
+
 # Check blocked site
 journalctl -u unbound | grep rpz
 ```
