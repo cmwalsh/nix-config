@@ -4,6 +4,7 @@
   imports = [
     ./disk.nix
     ./hardware.nix
+    # ./netbird.nix
 
     ../../nixos/common
     ../../nixos/common/sops.nix
@@ -88,9 +89,4 @@
   programs = {
     nix-ld.enable = true;
   };
-
-  # Secrets
-  # sops.secrets.netbird-setup-key = {
-  #   key = "netbird_setup_key_workstation";
-  # };
 }
