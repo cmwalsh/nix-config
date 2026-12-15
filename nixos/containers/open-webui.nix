@@ -13,6 +13,7 @@
 
   virtualisation.oci-containers = {
     backend = "podman";
+
     containers.open-webui = {
       image = "ghcr.io/open-webui/open-webui:main";
       autoStart = true;

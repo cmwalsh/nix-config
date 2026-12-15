@@ -1,0 +1,30 @@
+# NetBird server settings. There are no secrets in this file: authSecret and
+# store.encryptionKey are supplied as environment variables by netbird.nix.
+server:
+  listenAddress: ":80"
+  exposedAddress: "https://netbird.sbsp.uk:443"
+  stunPorts:
+    - 3478
+  logLevel: "info"
+  logFile: "console"
+  dataDir: "/var/lib/netbird"
+  disableAnonymousMetrics: true
+
+  auth:
+    issuer: "https://netbird.sbsp.uk/oauth2"
+    signKeyRefreshEnabled: true
+    dashboardRedirectURIs:
+      - "https://netbird.sbsp.uk/nb-auth"
+      - "https://netbird.sbsp.uk/nb-silent-auth"
+    dashboardPostLogoutRedirectURIs:
+      - "https://netbird.sbsp.uk/"
+    cliRedirectURIs:
+      - "http://localhost:53000/"
+
+  store:
+    engine: "sqlite"
+
+  reverseProxy:
+    # Connections from the host arrive from the default Podman network.
+    trustedHTTPProxies:
+      - "10.88.0.0/16"
