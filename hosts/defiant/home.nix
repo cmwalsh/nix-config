@@ -18,6 +18,9 @@
     nerd-fonts.hack
     nerd-fonts.caskaydia-cove # Cascadia Code
     nerd-fonts.iosevka
+
+    corefonts
+    vista-fonts
   ];
 
   # Git
