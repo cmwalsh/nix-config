@@ -9,6 +9,7 @@
     ../../nixos/common/sops.nix
 
     ../../nixos/services/ssh.nix
+    ../../nixos/services/samba.nix
   ];
 
   # Bootloader
