@@ -2,8 +2,8 @@
 
 {
   imports = [
-    ./disk
-    ./hardware
+    ./disk.nix
+    ./hardware.nix
 
     ../../nixos/common
     ../../nixos/common/sops.nix
