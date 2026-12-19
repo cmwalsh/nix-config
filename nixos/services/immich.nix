@@ -12,9 +12,4 @@
     # Radeon 890M for transcode + machine-learning (smart search, faces).
     accelerationDevices = [ "/dev/dri/renderD128" ];
   };
-
-  # Ensure the Immich media directory exists
-  systemd.tmpfiles.rules = [
-    "d /ironwolf/media/photos/immich 0755 immich immich -"
-  ];
 }

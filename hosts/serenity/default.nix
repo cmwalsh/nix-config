@@ -11,6 +11,7 @@
     ../../nixos/services/ssh.nix
     ../../nixos/services/samba.nix
     ../../nixos/services/jellyfin.nix
+    ../../nixos/services/immich.nix
   ];
 
   # Bootloader
