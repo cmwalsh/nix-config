@@ -20,10 +20,4 @@
       av1 = true;
     };
   };
-
-  # Ensure the Jellyfin media directories exist
-  systemd.tmpfiles.rules = [
-    "d /ironwolf/media/movies 0755 jellyfin jellyfin -"
-    "d /ironwolf/media/tv 0755 jellyfin jellyfin -"
-  ];
 }
