@@ -4,6 +4,11 @@
   imports = [
     ./disk
     ./hardware
+
+    ../../nixos/common
+    ../../nixos/common/sops.nix
+
+    ../../nixos/services/ssh.nix
   ];
 
   # Bootloader
