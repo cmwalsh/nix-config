@@ -23,6 +23,7 @@
     ];
 
     zfs = {
+      forceImportRoot = false;
       devNodes = "/dev/disk/by-id";
       extraPools = [ "ironwolf" ];
     };
@@ -73,16 +74,33 @@
     };
   };
 
+  # User groups
+  users.groups.subspace = { };
+
   # Users
   users.users.sysadmin = {
     isNormalUser = true;
     description = "System Administrator";
-    extraGroups = [ "wheel" ];
     shell = pkgs.fish;
+
+    extraGroups = [
+      "wheel"
+      "subspace"
+    ];
 
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEN0kjP54K7ilxoulatCxPZBjNxLil01ACy1fn3p6yZy craig@defiant"
     ];
+  };
+
+  users.users.craig = {
+    isNormalUser = true;
+    extraGroups = [ "subspace" ];
+  };
+
+  users.users.mary = {
+    isNormalUser = true;
+    extraGroups = [ "subspace" ];
   };
 
   # Fish shell
