@@ -41,7 +41,7 @@
   # Networking
   networking = {
     hostName = "serenity";
-    hostId = "8425e349";
+    hostId = "1c33f6bb";
 
     networkmanager = {
       enable = true;
