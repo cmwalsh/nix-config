@@ -14,6 +14,7 @@
     ../../nixos/services/jellyfin.nix
     ../../nixos/services/immich.nix
     ../../nixos/services/navidrome.nix
+    ../../nixos/services/mealie.nix
   ];
 
   # Bootloader

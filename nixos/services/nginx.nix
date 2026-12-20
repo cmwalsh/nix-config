@@ -131,15 +131,19 @@
       };
 
       # Mealie
-#       "mealie.sbsp.uk" = {
-#         useACMEHost = "sbsp.uk";
-#         forceSSL = true;
-#
-#         locations."/" = {
-#           proxyPass = "http://100.110.190.101:9000";
-#           proxyWebsockets = true;
-#         };
-#       };
+      "mealie.sbsp.uk" = {
+        useACMEHost = "sbsp.uk";
+        forceSSL = true;
+
+        locations."/" = {
+          proxyPass = "http://100.110.190.101:9000";
+          proxyWebsockets = true;
+
+          extraConfig = ''
+            client_max_body_size 50M;
+          '';
+        };
+      };
     };
   };
 
