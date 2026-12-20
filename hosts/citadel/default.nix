@@ -12,7 +12,7 @@
     # ../../nixos/services/acme.nix
     # ../../nixos/services/nginx.nix
 
-    # ../../nixos/containers/netbird.nix
+    ../../nixos/containers/netbird.nix
   ];
 
   # Boot configuration
