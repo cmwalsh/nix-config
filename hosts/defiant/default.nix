@@ -4,14 +4,17 @@
   imports = [
     ./disk.nix
     ./hardware.nix
+    ./netbird.nix
+
     ../../nixos/common
     ../../nixos/common/sops.nix
+
     ../../nixos/desktop
     ../../nixos/desktop/kde.nix
     ../../nixos/desktop/gaming.nix
+
     ../../nixos/services/ssh.nix
     ../../nixos/services/flatpak.nix
-    ../../nixos/services/netbird.nix
     ../../nixos/services/libvirtd.nix
   ];
 
@@ -91,11 +94,6 @@
     "org.thonny.Thonny" # Python IDE
     "com.todoist.Todoist" # Todoist
   ];
-
-  # Secrets
-  sops.secrets.netbird-setup-key = {
-    key = "netbird_setup_key_workstation";
-  };
 
   # Home manager
   home-manager = {
