@@ -60,11 +60,12 @@ age-keygen -y ~/.config/sops/age/keys.txt
 
 ```
 # Private key
-sudo mkdir -p /var/lib/sops-nix
-sudo age-keygen -o /var/lib/sops-nix/keys.txt
+sudo mkdir -p /var/lib/sops/age
+sudo age-keygen -o /var/lib/sops/age/keys.txt
+chmod 600 /var/lib/sops/age/keys.txt
 
 # Show public key
-sudo age-keygen -y /var/lib/sops-nix/keys.txt
+sudo age-keygen -y /var/lib/sops/age/keys.txt
 ```
 
 3. Create or update the encrypted secrets file.
