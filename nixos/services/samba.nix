@@ -37,8 +37,8 @@
 
       shared = {
         "path" = "/ironwolf/documents/shared";
-        "valid users" = "@family";
-        "force group" = "family";
+        "valid users" = "@subspace";
+        "force group" = "subspace";
         "read only" = "no";
         "browseable" = "yes";
         "create mask" = "0660";
@@ -47,8 +47,8 @@
 
       media = {
         "path" = "/ironwolf/media";
-        "valid users" = "@family";
-        "force group" = "family";
+        "valid users" = "@subspace";
+        "force group" = "subspace";
         "read only" = "no";
         "browseable" = "yes";
         "create mask" = "0664";
