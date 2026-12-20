@@ -4,6 +4,7 @@
   imports = [
     ./disk.nix
     ./hardware.nix
+    ./netbird.nix
 
     ../../nixos/common
     ../../nixos/common/sops.nix
