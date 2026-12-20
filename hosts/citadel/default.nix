@@ -9,8 +9,8 @@
     ../../nixos/common/sops.nix
 
     ../../nixos/services/podman.nix
-    # ../../nixos/services/acme.nix
-    # ../../nixos/services/nginx.nix
+    ../../nixos/services/acme.nix
+    ../../nixos/services/nginx.nix
 
     ../../nixos/containers/netbird.nix
   ];
@@ -102,9 +102,4 @@
       silent = true;
     };
   };
-
-  # Secrets
-  # sops.secrets.netbird-setup-key = {
-  #   key = "netbird_setup_key_server";
-  # };
 }

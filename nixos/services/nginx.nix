@@ -79,67 +79,67 @@
       };
 
       # Home Assistant
-      "ha.sbsp.uk" = {
-        useACMEHost = "sbsp.uk";
-        forceSSL = true;
-
-        locations."/" = {
-          proxyPass = "http://100.67.213.146:8123";
-          proxyWebsockets = true;
-        };
-      };
+#       "ha.sbsp.uk" = {
+#         useACMEHost = "sbsp.uk";
+#         forceSSL = true;
+#
+#         locations."/" = {
+#           proxyPass = "http://100.67.213.146:8123";
+#           proxyWebsockets = true;
+#         };
+#       };
 
       # Immich
-      "photos.sbsp.uk" = {
-        useACMEHost = "sbsp.uk";
-        forceSSL = true;
-
-        locations."/" = {
-          proxyPass = "http://100.67.23.93:2283";
-          proxyWebsockets = true;
-
-          # Allow large photo and video uploads.
-          extraConfig = ''
-            client_max_body_size 50000M;
-            proxy_request_buffering off;
-            proxy_read_timeout 600s;
-            proxy_send_timeout 600s;
-          '';
-        };
-      };
+#       "photos.sbsp.uk" = {
+#         useACMEHost = "sbsp.uk";
+#         forceSSL = true;
+#
+#         locations."/" = {
+#           proxyPass = "http://100.67.23.93:2283";
+#           proxyWebsockets = true;
+#
+#           # Allow large photo and video uploads.
+#           extraConfig = ''
+#             client_max_body_size 50000M;
+#             proxy_request_buffering off;
+#             proxy_read_timeout 600s;
+#             proxy_send_timeout 600s;
+#           '';
+#         };
+#       };
 
       # Jellyfin
-      "media.sbsp.uk" = {
-        useACMEHost = "sbsp.uk";
-        forceSSL = true;
-
-        locations."/" = {
-          proxyPass = "http://100.67.213.146:8096";
-          proxyWebsockets = true;
-        };
-      };
+#       "media.sbsp.uk" = {
+#         useACMEHost = "sbsp.uk";
+#         forceSSL = true;
+#
+#         locations."/" = {
+#           proxyPass = "http://100.67.213.146:8096";
+#           proxyWebsockets = true;
+#         };
+#       };
 
       # Navidrome
-      "music.sbsp.uk" = {
-        useACMEHost = "sbsp.uk";
-        forceSSL = true;
-
-        locations."/" = {
-          proxyPass = "http://100.67.213.146:4533";
-          proxyWebsockets = true;
-        };
-      };
+#       "music.sbsp.uk" = {
+#         useACMEHost = "sbsp.uk";
+#         forceSSL = true;
+#
+#         locations."/" = {
+#           proxyPass = "http://100.67.213.146:4533";
+#           proxyWebsockets = true;
+#         };
+#       };
 
       # Mealie
-      "mealie.sbsp.uk" = {
-        useACMEHost = "sbsp.uk";
-        forceSSL = true;
-
-        locations."/" = {
-          proxyPass = "http://100.67.213.146:9000";
-          proxyWebsockets = true;
-        };
-      };
+#       "mealie.sbsp.uk" = {
+#         useACMEHost = "sbsp.uk";
+#         forceSSL = true;
+#
+#         locations."/" = {
+#           proxyPass = "http://100.67.213.146:9000";
+#           proxyWebsockets = true;
+#         };
+#       };
     };
   };
 

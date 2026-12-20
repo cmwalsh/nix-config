@@ -1,6 +1,14 @@
 { config, ... }:
 
 {
+  # Secrets
+  sops.secrets = {
+    cloudflare-api-token = {
+      sopsFile = ../../secrets/citadel.yaml;
+      key = "cloudflare/api_token";
+    };
+  };
+
   security.acme = {
     acceptTerms = true;
     defaults.email = "admin@sbsp.uk";
@@ -12,7 +20,7 @@
       group = "nginx";
 
       credentialFiles = {
-        "CF_DNS_API_TOKEN_FILE" = config.sops.secrets."cloudflare/api_token".path;
+        "CF_DNS_API_TOKEN_FILE" = config.sops.secrets.cloudflare-api-token.path;
       };
     };
   };
