@@ -6,7 +6,7 @@ Welcome to my Nix powered homelab configuration. The code within is in constant 
 
 | Hostname    | Make/Model        | CPU                       | GPU                   | RAM |
 | ----------- | ----------------- | ------------------------- | --------------------- | --- |
-| `citadel`   | Hetzner CPX23     | AMD Something             | None                  | 4   |
+| `citadel`   | Hetzner CX23      | AMD Something             | None                  | 4   |
 | `rocinante` | Topton N5105      | Intel N100                | None                  | 16  |
 | `serenity`  | Minisforum N5 Pro | AMD Ryzen AI 9 HX PRO 370 | AMD Radeon 890M       | 16  |
 | `defiant`   | Framework 13      | AMD Ryzen 7 7840U         | AMD Radeon 7080M      | 32  |

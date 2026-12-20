@@ -105,7 +105,7 @@
   };
 
   # Secrets
-  sops.secrets.netbird-setup-key = {
-    key = "netbird_setup_key_server";
-  };
+  # sops.secrets.netbird-setup-key = {
+  #   key = "netbird_setup_key_server";
+  # };
 }
