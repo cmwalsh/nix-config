@@ -120,15 +120,15 @@
       };
 
       # Navidrome
-#       "music.sbsp.uk" = {
-#         useACMEHost = "sbsp.uk";
-#         forceSSL = true;
-#
-#         locations."/" = {
-#           proxyPass = "http://100.110.190.101:4533";
-#           proxyWebsockets = true;
-#         };
-#       };
+      "music.sbsp.uk" = {
+        useACMEHost = "sbsp.uk";
+        forceSSL = true;
+
+        locations."/" = {
+          proxyPass = "http://100.110.190.101:4533";
+          proxyWebsockets = true;
+        };
+      };
 
       # Mealie
 #       "mealie.sbsp.uk" = {

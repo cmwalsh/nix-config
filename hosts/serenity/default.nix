@@ -13,6 +13,7 @@
     ../../nixos/services/samba.nix
     ../../nixos/services/jellyfin.nix
     ../../nixos/services/immich.nix
+    ../../nixos/services/navidrome.nix
   ];
 
   # Bootloader
