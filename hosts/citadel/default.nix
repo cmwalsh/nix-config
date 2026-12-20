@@ -8,7 +8,6 @@
     ../../nixos/common
     ../../nixos/common/sops.nix
 
-    ../../nixos/services/ssh.nix
     ../../nixos/services/podman.nix
     # ../../nixos/services/acme.nix
     # ../../nixos/services/nginx.nix
