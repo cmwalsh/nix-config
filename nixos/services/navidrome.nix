@@ -18,9 +18,4 @@
       EnableInsightsCollector = false;
     };
   };
-
-  # Ensure the music directory exists
-  systemd.tmpfiles.rules = [
-    "d /ironwolf/media/music 0755 navidrome navidrome -"
-  ];
 }
