@@ -79,15 +79,15 @@
       };
 
       # Home Assistant
-#       "ha.sbsp.uk" = {
-#         useACMEHost = "sbsp.uk";
-#         forceSSL = true;
-#
-#         locations."/" = {
-#           proxyPass = "http://100.67.213.146:8123";
-#           proxyWebsockets = true;
-#         };
-#       };
+      "ha.sbsp.uk" = {
+        useACMEHost = "sbsp.uk";
+        forceSSL = true;
+
+        locations."/" = {
+          proxyPass = "http://100.110.184.78:8123";
+          proxyWebsockets = true;
+        };
+      };
 
       # Immich
 #       "photos.sbsp.uk" = {
