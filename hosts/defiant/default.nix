@@ -61,7 +61,6 @@
     playerctl
     nodejs
     jetbrains.webstorm
-    pkgs-unstable.netbird-ui
   ];
 
   # System programs
