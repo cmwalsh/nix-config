@@ -3,6 +3,7 @@ keys:
   - &host_defiant age1x78nvuk0c6qz528asdtpwfzr2cfyzwlj5sge8y5q4vupfxmxay8shgkdhv
   - &host_jarvis age1ztyq7vu99728qjdxyg4llsnnttnv47jqurgnq75u0upe96ykn54qnqkjf9
   - &host_citadel age15vms63n5mjjg0ghg69tsspaw0wqpgd2287d97wrra2lp6vtvx5tsjwcchn
+  - &host_serenity age1hmte6w2lvzw8pjhs36fujs2n5t0lhkwwkwwhgxxs8ayyl0xss93stt0nkd
 creation_rules:
   - path_regex: secrets/shared.yaml
     key_groups:
@@ -11,6 +12,7 @@ creation_rules:
           - *host_defiant
           - *host_jarvis
           - *host_citadel
+          - *host_serenity
   - path_regex: secrets/jarvis.yaml
     key_groups:
       - age:
