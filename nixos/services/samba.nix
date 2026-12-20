@@ -13,7 +13,7 @@
         "security" = "user";
         "map to guest" = "never";
         "server min protocol" = "SMB3";
-        "hosts allow" = "192.168.3.0/24 100.64.0.0/10 127.0.0.1 localhost";
+        "hosts allow" = "192.168.3.0/24 110.110.0.0/10 127.0.0.1 localhost";
         "hosts deny" = "0.0.0.0/0";
       };
 
