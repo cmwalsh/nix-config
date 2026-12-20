@@ -99,6 +99,23 @@
             nix-minecraft.nixosModules.minecraft-servers
           ];
         };
+
+        # Hetzner VPS (CX23)
+        citadel = nixpkgs.lib.nixosSystem {
+          inherit system;
+
+          specialArgs = {
+            inherit inputs;
+            pkgs-unstable = pkgs-unstable;
+          };
+
+          modules = [
+            ./hosts/citadel
+            { nixpkgs.pkgs = pkgs-stable; }
+            disko.nixosModules.disko
+            sops-nix.nixosModules.sops
+          ];
+        };
       };
     };
 }
