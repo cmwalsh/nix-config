@@ -1,13 +1,27 @@
 { config, ... }:
 
 {
-  sops.templates."netbird-env" = {
-    content = ''
-      NB_AUTH_SECRET=${config.sops.placeholder."netbird/auth_secret"}
-      NB_STORE_ENCRYPTION_KEY=${config.sops.placeholder."netbird/encryption_key"}
-    '';
+  sops = {
+    secrets = {
+      "netbird/auth_secret" = {
+        sopsFile = ../../secrets/citadel.yaml;
+      };
 
-    restartUnits = [ "podman-netbird-server.service" ];
+      "netbird/encryption_key" = {
+        sopsFile = ../../secrets/citadel.yaml;
+      };
+    };
+
+    templates = {
+      "netbird-env" = {
+        content = ''
+          NB_AUTH_SECRET=${config.sops.placeholder."netbird/auth_secret"}
+          NB_STORE_ENCRYPTION_KEY=${config.sops.placeholder."netbird/encryption_key"}
+        '';
+
+        restartUnits = [ "podman-netbird-server.service" ];
+      };
+    };
   };
 
   systemd.tmpfiles.rules = [
