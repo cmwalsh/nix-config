@@ -3,7 +3,7 @@
 {
   imports = [
     ./disk.nix
-    # ./netbird.nix
+    ./netbird.nix
 
     ../../nixos/common
     ../../nixos/common/sops.nix
@@ -54,7 +54,7 @@
 
       allowedUDPPorts = [
         3478 # STUN
-        51821 # NetBird client WireGuard
+        51820 # NetBird client WireGuard
       ];
     };
   };

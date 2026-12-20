@@ -20,7 +20,12 @@
       login = {
         enable = true;
         setupKeyFile = config.sops.secrets.netbird-setup-key.path;
-        systemdDependencies = [ "sops-install-secrets.service" ];
+
+        systemdDependencies = [
+          "sops-install-secrets.service"
+          "podman-netbird-server.service"
+          "nginx.service"
+        ];
       };
     };
   };
