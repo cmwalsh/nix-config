@@ -4,14 +4,13 @@
   imports = [
     ./disk.nix
     ./hardware.nix
-    # ./netbird.nix
+    ./netbird.nix
 
     ../../nixos/common
     ../../nixos/common/sops.nix
 
     ../../nixos/services/ssh.nix
     ../../nixos/services/podman.nix
-    # ../../nixos/services/netdata.nix
 
     ../../nixos/containers/strata.nix
     ../../nixos/containers/open-webui.nix
