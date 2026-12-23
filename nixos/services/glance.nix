@@ -81,6 +81,12 @@
               size = "small";
               widgets = [
                 {
+                  type = "weather";
+                  units = "metric";
+                  hour-format = "12h";
+                  location = "London, United Kingdom";
+                }
+                {
                   type = "clock";
                   hour-format = "24h";
                 }
@@ -115,6 +121,43 @@
                       title = "TypeScript";
                       url = "https://devblogs.microsoft.com/typescript/feed/";
                       limit = 10;
+                    }
+                  ];
+                }
+              ];
+            }
+            {
+              size = "small";
+              widgets = [
+                {
+                  type = "markets";
+                  title = "Crypto";
+                  markets = [
+                    {
+                      symbol = "BTC-USD";
+                      name = "Bitcoin";
+                    }
+                    {
+                      symbol = "ETH-USD";
+                      name = "Ethereum";
+                    }
+                  ];
+                }
+                {
+                  type = "markets";
+                  title = "Stocks";
+                  markets = [
+                    {
+                      symbol = "AAPL";
+                      name = "Apple";
+                    }
+                    {
+                      symbol = "MSFT";
+                      name = "Microsoft";
+                    }
+                    {
+                      symbol = "NVDA";
+                      name = "NVIDIA";
                     }
                   ];
                 }
