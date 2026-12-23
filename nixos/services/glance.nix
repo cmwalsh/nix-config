@@ -1,0 +1,128 @@
+{ ... }:
+
+{
+  services.glance = {
+    enable = true;
+    openFirewall = true;
+
+    settings = {
+      server = {
+        host = "0.0.0.0";
+        port = 8080;
+        proxied = true;
+      };
+
+      pages = [
+        {
+          name = "Home";
+          width = "slim";
+          center-vertically = true;
+          columns = [
+            {
+              size = "full";
+              widgets = [
+                {
+                  type = "search";
+                  search-engine = "https://kagi.com/search?q={QUERY}";
+                  placeholder = "Search Kagi...";
+                  autofocus = true;
+                }
+                {
+                  type = "monitor";
+                  title = "Services";
+                  cache = "1m";
+                  sites = [
+                    {
+                      title = "Home Assistant";
+                      url = "https://ha.sbsp.uk";
+                      icon = "di:home-assistant";
+                    }
+                    {
+                      title = "Immich";
+                      url = "https://photos.sbsp.uk";
+                      icon = "di:immich";
+                    }
+                    {
+                      title = "NetBird";
+                      url = "https://netbird.sbsp.uk";
+                      icon = "di:netbird";
+                    }
+                    {
+                      title = "Jellyfin";
+                      url = "https://media.sbsp.uk";
+                      icon = "di:jellyfin";
+                    }
+                    {
+                      title = "Navidrome";
+                      url = "https://music.sbsp.uk";
+                      icon = "di:navidrome";
+                    }
+                    {
+                      title = "Mealie";
+                      url = "https://mealie.sbsp.uk";
+                      icon = "di:mealie";
+                    }
+                    # {
+                    #   title = "Forgejo";
+                    #   url = "https://code.sbsp.uk";
+                    #   icon = "di:forgejo";
+                    # }
+                  ];
+                }
+              ];
+            }
+          ];
+        }
+
+        {
+          name = "Feeds";
+          columns = [
+            {
+              size = "small";
+              widgets = [
+                {
+                  type = "clock";
+                  hour-format = "24h";
+                }
+                {
+                  type = "calendar";
+                  first-day-of-week = "monday";
+                }
+              ];
+            }
+            {
+              size = "full";
+              widgets = [
+                {
+                  type = "rss";
+                  title = "News";
+                  style = "detailed-list";
+                  limit = 30;
+                  collapse-after = 10;
+                  cache = "1h";
+                  feeds = [
+                    {
+                      title = "NixOS";
+                      url = "https://nixos.org/blog/announcements-rss.xml";
+                      limit = 10;
+                    }
+                    {
+                      title = "Svelte";
+                      url = "https://svelte.dev/blog/rss.xml";
+                      limit = 10;
+                    }
+                    {
+                      title = "TypeScript";
+                      url = "https://devblogs.microsoft.com/typescript/feed/";
+                      limit = 10;
+                    }
+                  ];
+                }
+              ];
+            }
+          ];
+        }
+      ];
+    };
+  };
+}
