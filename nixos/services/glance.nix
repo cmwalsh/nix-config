@@ -113,13 +113,23 @@
                       limit = 10;
                     }
                     {
-                      title = "Svelte";
-                      url = "https://svelte.dev/blog/rss.xml";
+                      title = "Linux Unplugged";
+                      url = "https://linuxunplugged.com/rss";
                       limit = 10;
                     }
                     {
-                      title = "TypeScript";
-                      url = "https://devblogs.microsoft.com/typescript/feed/";
+                      title = "Linux Matters";
+                      url = "https://linuxmatters.sh/episode/index.xml";
+                      limit = 10;
+                    }
+                    {
+                      title = "2.5 Admins";
+                      url = "https://2.5admins.com/feed/podcast";
+                      limit = 10;
+                    }
+                    {
+                      title = "Darknet Diaries";
+                      url = "https://podcast.darknetdiaries.com/";
                       limit = 10;
                     }
                   ];
@@ -134,11 +144,11 @@
                   title = "Crypto";
                   markets = [
                     {
-                      symbol = "BTC-USD";
+                      symbol = "BTC-GBP";
                       name = "Bitcoin";
                     }
                     {
-                      symbol = "ETH-USD";
+                      symbol = "ETH-GBP";
                       name = "Ethereum";
                     }
                   ];
