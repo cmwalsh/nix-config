@@ -144,6 +144,27 @@
           '';
         };
       };
+
+      "books.sbsp.uk" = {
+        forceSSL = true;
+        enableACME = true;
+
+        locations."/" = {
+          proxyPass = "http://100.110.190.101:13378";
+          proxyWebsockets = true;
+          recommendedProxySettings = true;
+
+          extraConfig = ''
+            # Allow whole audiobooks to be uploaded through the browser
+            client_max_body_size 10g;
+            proxy_request_buffering off;
+
+            # Stream audio straight through instead of buffering it on citadel
+            proxy_buffering off;
+            proxy_read_timeout 300s;
+          '';
+        };
+      };
     };
   };
 
