@@ -16,6 +16,7 @@
     ../../nixos/services/navidrome.nix
     ../../nixos/services/mealie.nix
     ../../nixos/services/glance.nix
+    ../../nixos/services/audiobookshelf.nix
   ];
 
   # Bootloader
