@@ -60,7 +60,8 @@
   environment.systemPackages = with pkgs; [
     playerctl
     nodejs
-    jetbrains.webstorm
+    webstorm
+    libation
   ];
 
   # System programs
