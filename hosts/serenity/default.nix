@@ -17,6 +17,7 @@
     ../../nixos/services/mealie.nix
     ../../nixos/services/glance.nix
     ../../nixos/services/audiobookshelf.nix
+    ../../nixos/services/borgmatic.nix
   ];
 
   # Bootloader
