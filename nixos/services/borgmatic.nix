@@ -1,4 +1,4 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   sops.secrets."borg-passphrase" = {
@@ -52,14 +52,17 @@
         {
           name = "jellyfin";
           path = "/var/lib/jellyfin/data/jellyfin.db";
+          sqlite_command = "/run/wrappers/bin/sudo -u jellyfin /run/current-system/sw/bin/sqlite3";
         }
         {
           name = "navidrome";
           path = "/var/lib/navidrome/navidrome.db";
+          sqlite_command = "/run/wrappers/bin/sudo -u navidrome /run/current-system/sw/bin/sqlite3";
         }
         {
           name = "audiobookshelf";
           path = "/var/lib/audiobookshelf/config/absdatabase.sqlite";
+          sqlite_command = "/run/wrappers/bin/sudo -u audiobookshelf /run/current-system/sw/bin/sqlite3";
         }
       ];
 
@@ -101,4 +104,6 @@
     OnCalendar = [ "" "*-*-* 03:00:00" ];
     RandomizedDelaySec = "0";
   };
+
+  environment.systemPackages = [ pkgs.sqlite ];
 }
